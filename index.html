@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pradeep Talekar — Independent advisor in transformation execution and decision acceleration for senior technology leaders.">
+  <title>Pradeep Talekar — Transformation Execution</title>
+
+  <!-- Open Graph — controls LinkedIn/social link previews (P1-3) -->
+  <meta property="og:title" content="Pradeep Talekar — Transformation Execution">
+  <meta property="og:description" content="Independent advisor for senior technology leaders navigating complex transformation programs. Execution credibility. Decision acceleration. IT services strategy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://[yourdomain].com">
+  <meta property="og:image" content="https://[yourdomain].com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pradeep Talekar — Transformation Execution">
+  <meta name="twitter:description" content="Independent advisor for senior technology leaders navigating complex transformation programs.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ── Chat Widget Styles ───────────────────────────────────────────── -->
+  <style>
+    /* Toggle button */
+    #chat-toggle {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #B8893A;
+      color: #0D0C0A;
+      border: none;
+      border-radius: 2px;
+      padding: 12px 18px 12px 14px;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    #chat-toggle:hover { background: #D4A855; transform: translateY(-1px); }
+    #chat-toggle svg   { flex-shrink: 0; }
+
+    /* Panel */
+    #chat-panel {
+      position: fixed;
+      bottom: 88px;
+      right: 28px;
+      z-index: 900;
+      width: 360px;
+      max-width: calc(100vw - 40px);
+      background: #131110;
+      border: 1px solid #2E2B26;
+      border-radius: 2px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: bottom right;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #chat-panel.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96) translateY(8px);
+    }
+
+    /* Header */
+    #chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #2E2B26;
+      background: #0D0C0A;
+    }
+    #chat-header-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9B9188;
+    }
+    #chat-close {
+      background: none;
+      border: none;
+      color: #58544F;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    #chat-close:hover { color: #F2EDE1; }
+
+    /* Messages */
+    #chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 340px;
+      min-height: 120px;
+      scrollbar-width: thin;
+      scrollbar-color: #2E2B26 transparent;
+    }
+    #chat-messages::-webkit-scrollbar { width: 4px; }
+    #chat-messages::-webkit-scrollbar-track { background: transparent; }
+    #chat-messages::-webkit-scrollbar-thumb { background: #2E2B26; border-radius: 2px; }
+
+    .chat-msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 85%;
+    }
+    .chat-msg--user  { align-self: flex-end; align-items: flex-end; }
+    .chat-msg--bot   { align-self: flex-start; align-items: flex-start; }
+
+    .chat-bubble {
+      padding: 9px 13px;
+      border-radius: 2px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #F2EDE1;
+    }
+    .chat-msg--user .chat-bubble {
+      background: #B8893A;
+      color: #0D0C0A;
+      font-weight: 400;
+    }
+    .chat-msg--bot .chat-bubble {
+      background: #1F1D1A;
+      border: 1px solid #2E2B26;
+    }
+
+    /* Typing indicator */
+    #chat-typing {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 16px 12px;
+    }
+    #chat-typing.hidden { display: none; }
+    .typing-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #B8893A;
+      opacity: 0.4;
+      animation: typingPulse 1.2s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingPulse {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50%       { opacity: 1;   transform: translateY(-3px); }
+    }
+
+    /* Input area */
+    #chat-input-area {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-top: 1px solid #2E2B26;
+      background: #0D0C0A;
+    }
+    #chat-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 13px 16px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: #F2EDE1;
+      caret-color: #B8893A;
+    }
+    #chat-input::placeholder { color: #58544F; }
+    #chat-send {
+      background: none;
+      border: none;
+      border-left: 1px solid #2E2B26;
+      color: #B8893A;
+      font-size: 1.1rem;
+      padding: 0 16px;
+      height: 44px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    }
+    #chat-send:hover    { color: #D4A855; background: #1A1815; }
+    #chat-send:disabled { color: #58544F; cursor: default; background: none; }
+
+    @media (max-width: 480px) {
+      #chat-toggle { bottom: 16px; right: 16px; }
+      #chat-panel  { bottom: 76px; right: 16px; width: calc(100vw - 32px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════ -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Primary">
+    <a href="#" class="nav__brand" aria-label="Pradeep Talekar — Home" style="display:flex;align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58"
+        fill="currentColor" aria-hidden="true" focusable="false"
+        style="height:36px;width:auto;color:#F2EDE1;transition:opacity 0.3s ease;">
+        <g transform="translate(0, 9)" fill="#B8893A">
+          <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+          <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+          <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+        </g>
+        <text x="46" y="33"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="18" font-weight="400" letter-spacing="4"
+          fill="currentColor">PRADEEP</text>
+        <line x1="46" y1="40.5" x2="248" y2="40.5"
+          stroke="#B8893A" stroke-width="0.6" opacity="0.45"/>
+        <text x="46" y="52"
+          font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="6.5" font-weight="400" letter-spacing="2.8"
+          fill="#B8893A" opacity="0.8">TRANSFORMATION EXECUTION</text>
+      </svg>
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn nav__cta">
+      <span>Let's talk</span>
+      <i class="arrow" aria-hidden="true">→</i>
+    </a>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" style="
+    display:none; position:fixed; inset:0; background:rgba(13,12,10,0.98);
+    backdrop-filter:blur(20px); z-index:700; flex-direction:column;
+    align-items:center; justify-content:center; gap:2.5rem;
+  ">
+    <a href="#about"    class="serif" style="font-size:2.5rem;font-weight:300;color:var(--text);text-decoration:none;letter-spacing:0.04em;" onclick="closeMenu()">About</a>
+    <a href="#services" class="serif" style="font-size:2.5rem;font-weight:300;color:var(--text);text-decoration:none;letter-spacing:0.04em;" onclick="closeMenu()">Work</a>
+    <a href="#contact"  class="serif" style="font-size:2.5rem;font-weight:300;color:var(--text);text-decoration:none;letter-spacing:0.04em;" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════════════════ -->
+  <section class="hero" aria-labelledby="hero-headline">
+    <div class="hero__rule" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">Transformation Execution &nbsp;·&nbsp; Independent Advisor</p>
+
+      <h1 class="hero__headline" id="hero-headline">
+        The gap between a well-designed<br>
+        transformation program and one<br>
+        that actually delivers is almost<br>
+        never <em>the strategy.</em>
+      </h1>
+
+      <div class="hero__body">
+        <p class="hero__para">
+          It is the execution — and more precisely, the people trusted to hold it together when it gets complicated. After two decades working across IT services organisations in India, the United States, and Europe — and then building and running enterprise technology functions from the inside — the pattern became impossible to ignore.
+        </p>
+        <p class="hero__para">
+          The programs that stalled were not short of intelligence or intent. They were short of someone who had stood on both sides of the table and understood, with precision, what each side needed to move.
+        </p>
+        <p class="hero__para">
+          The organisations I work with get programs that move, decisions that get made, and execution that holds under pressure.
+        </p>
+        <p class="hero__verdict">That is the work I do now.</p>
+        <div class="hero__cta-wrap">
+          <a href="#contact" class="btn">
+            <span>Let's talk about your program</span>
+            <i class="arrow" aria-hidden="true">→</i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__stats" aria-label="Key facts">
+      <div class="hero__stat">
+        <div class="hero__stat-num">20+</div>
+        <div class="hero__stat-label">Years in practice</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">200+</div>
+        <div class="hero__stat-label">Engineers led</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">3</div>
+        <div class="hero__stat-label">Continents</div>
+      </div>
+      <div class="hero__stat">
+        <div class="hero__stat-num">1</div>
+        <div class="hero__stat-label">Focus</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ABOUT
+       ══════════════════════════════════════════════════════ -->
+  <section class="about" id="about" aria-labelledby="about-headline">
+    <div class="label reveal">About</div>
+    <div class="about__grid">
+
+      <div class="about__left reveal">
+        <h2 class="about__headline" id="about-headline">
+          Two decades.<br>
+          Both sides<br>
+          of the table.<br>
+          <em>One focus.</em>
+        </h2>
+        <div class="about__stats">
+          <div class="about__stat">
+            <span class="about__stat-num">20+</span>
+            <span class="about__stat-label">Years across IT services<br>and enterprise leadership</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-num">200</span>
+            <span class="about__stat-label">Engineers led in<br>a single business unit</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-num" style="font-size:1.4rem;line-height:1.3;">IND<br>USA<br>EUR</span>
+            <span class="about__stat-label">Geographies<br>worked across</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__body">
+        <p class="reveal" data-delay="1">
+          The career began in IT services delivery — <strong>vendor-side, client-facing, across multiple geographies.</strong> It continued through enterprise technology leadership, where the accountability shifted from selling transformation to owning it. Six years leading a 200-person engineering function, executing programs that touched every part of the business, building the kind of institutional credibility that only comes from sustained delivery under real stakes.
+        </p>
+        <p class="reveal" data-delay="2">
+          The value of that trajectory is not the duration. It is the depth of understanding that only comes from having been the vendor, then the client, then the executive responsible for the outcome.
+        </p>
+        <p class="reveal" data-delay="2">
+          What I eventually understood — and what I now bring to the organisations I work with — is that the most dangerous point in any transformation is not the design phase. It is the moment when the program is live, complexity has increased, decisions are overdue, and the people accountable for delivery are running out of room to manoeuvre. <strong>That is where the work gets done or it doesn't.</strong>
+        </p>
+        <p class="reveal" data-delay="3">
+          I left a senior leadership role to do this work independently because the need is specific and the people who can meet it are few. Organisations facing complex technology transformation do not need another consultant with a framework. They need someone with institutional credibility, the relationships to navigate, and a track record of delivery when the stakes are real.
+        </p>
+        <p class="reveal" data-delay="4">That is a short list. I intend to be on it.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       SERVICES
+       ══════════════════════════════════════════════════════ -->
+  <section class="services" id="services" aria-labelledby="services-headline">
+    <div class="label reveal">The Work</div>
+    <div class="services__header">
+      <h2 class="services__headline reveal" id="services-headline">
+        What an engagement<br>
+        <em>actually looks like</em>
+      </h2>
+      <p class="services__intro-text reveal" data-delay="2">
+        Three areas of engagement — each distinct in scope, but united by the same principle: proximity to the problem, accountability for the outcome, and the institutional credibility that makes execution possible.
+      </p>
+    </div>
+
+    <!-- Service 01 -->
+    <article class="service reveal" aria-labelledby="svc1-name">
+      <div class="service__num" aria-hidden="true">01</div>
+      <div class="service__left">
+        <h3 class="service__name" id="svc1-name">Transformation<br>Execution</h3>
+        <p class="service__tag">End-to-end delivery</p>
+      </div>
+      <div class="service__blocks">
+        <div class="service__block">
+          <span class="service__block-label">The situation</span>
+          <p>The program has launched. Scope is drifting, stakeholders are misaligned, and delivery is behind. The original plan no longer describes what is actually happening.</p>
+        </div>
+        <div class="service__block">
+          <span class="service__block-label">The engagement</span>
+          <p>Direct involvement from diagnosis through to delivery — scope re-definition, decision architecture, stakeholder alignment, and the sustained pressure on execution that moves programs from intent to outcome. This is not advisory at a distance — it is proximity to the problem until it is solved.</p>
+        </div>
+        <div class="service__block service__block--outcome">
+          <span class="service__block-label">The outcome</span>
+          <p>Programs back on track. Risks named and managed. Delivery credibility restored with the stakeholders who matter.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Service 02 -->
+    <article class="service reveal" aria-labelledby="svc2-name">
+      <div class="service__num" aria-hidden="true">02</div>
+      <div class="service__left">
+        <h3 class="service__name" id="svc2-name">Decision<br>Acceleration</h3>
+        <p class="service__tag">Leadership advisory</p>
+      </div>
+      <div class="service__blocks">
+        <div class="service__block">
+          <span class="service__block-label">The situation</span>
+          <p>Everyone knows what decision needs to be made. No one is making it. The most expensive thing in a transformation program is a decision that should have been made three months ago.</p>
+        </div>
+        <div class="service__block">
+          <span class="service__block-label">The engagement</span>
+          <p>Identifying the specific decisions blocking progress, understanding why they are stalling — the bottleneck is almost always structural, not informational — and moving them to resolution with the right people, at the right level, without creating misalignment downstream.</p>
+        </div>
+        <div class="service__block service__block--outcome">
+          <span class="service__block-label">The outcome</span>
+          <p>Faster decision velocity. Reduced program risk. Leadership aligned on the critical path and accountable to it.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Service 03 -->
+    <article class="service reveal" aria-labelledby="svc3-name">
+      <div class="service__num" aria-hidden="true">03</div>
+      <div class="service__left">
+        <h3 class="service__name" id="svc3-name">IT Services<br>Strategy</h3>
+        <p class="service__tag">Structural advisory</p>
+      </div>
+      <div class="service__blocks">
+        <div class="service__block">
+          <span class="service__block-label">The situation</span>
+          <p>A structural decision about how technology work is organised or delivered is on the table. The options are visible. The right path — and the sequencing required to execute it — is not.</p>
+        </div>
+        <div class="service__block">
+          <span class="service__block-label">The engagement</span>
+          <p>Strategy built from direct operational experience on both the vendor and enterprise sides. Not theoretical frameworks, but the practical knowledge of what these programs require to succeed — and where they typically fail quietly.</p>
+        </div>
+        <div class="service__block service__block--outcome">
+          <span class="service__block-label">The outcome</span>
+          <p>A strategy grounded in execution reality. Defensible to senior leadership. Sequenced for delivery, not just concept.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- TESTIMONIALS REMOVED — re-add when real quotes are available -->
+
+  <!-- ══════════════════════════════════════════════════════
+       CTA BAND
+       ══════════════════════════════════════════════════════ -->
+  <section class="cta-band" aria-labelledby="cta-headline">
+    <p class="label cta-band__label reveal">Start here</p>
+    <h2 class="cta-band__headline reveal" id="cta-headline">If the program is stuck,</h2>
+    <p class="cta-band__sub reveal">let's talk.</p>
+    <p class="cta-band__body reveal" data-delay="1">
+      Not a discovery call. Not a pitch. A conversation between people who understand what is at stake — and whether there is a fit worth pursuing. The engagements I take are selective. The work requires trust in both directions, and that begins with an honest conversation about where you are and what you need.
+    </p>
+    <a href="#contact" class="btn reveal" data-delay="2">
+      <span>Schedule a conversation</span>
+      <i class="arrow" aria-hidden="true">→</i>
+    </a>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CONTACT
+       ══════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-labelledby="contact-headline">
+    <div class="contact__grid">
+
+      <div class="contact__left reveal">
+        <div class="label" style="margin-bottom:2.5rem;">Contact</div>
+        <h2 class="contact__headline" id="contact-headline">
+          The right conversation<br>
+          starts with<br>
+          <em>a direct one.</em>
+        </h2>
+        <p class="contact__desc">
+          Based in Pune, India. Working with organisations globally. Engagements are selective — the first conversation is a direct discussion about your program and whether there is a fit worth pursuing.
+        </p>
+        <div class="contact__badge">Pune, India &nbsp;·&nbsp; Available globally</div>
+
+        <!-- LinkedIn (P1-2) -->
+        <a href="https://linkedin.com/in/pradeep-talekar-1397a43/"
+           target="_blank" rel="noopener noreferrer"
+           style="display:inline-flex;align-items:center;gap:0.6rem;margin-top:2rem;
+                  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+                  color:var(--accent);text-decoration:none;opacity:0.8;
+                  transition:opacity 0.25s ease;"
+           onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+
+      <div class="contact__right reveal" data-delay="2">
+        <form class="form" id="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST">
+          <!-- TODO: Replace YOUR_FORM_ID with your Formspree form ID.
+               Sign up free at formspree.io, create a form, copy the ID. -->
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="name">Your name</label>
+              <input class="form__input" type="text" id="name" name="name" placeholder="Full name" autocomplete="name" required>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="org">Organisation</label>
+              <input class="form__input" type="text" id="org" name="organisation" placeholder="Company or institution" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="form__field form__field--full">
+            <label class="form__label" for="email">Email address</label>
+            <input class="form__input" type="email" id="email" name="email" placeholder="you@organisation.com" autocomplete="email" required>
+          </div>
+
+          <div class="form__field form__field--full">
+            <label class="form__label" for="message">What brings you here</label>
+            <textarea class="form__textarea" id="message" name="message" placeholder="Describe your program, where it stands, and what you need." rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn form__submit">
+            <span>Send message</span>
+            <i class="arrow" aria-hidden="true">→</i>
+          </button>
+
+          <p style="margin-top:1.5rem;font-size:0.72rem;letter-spacing:0.12em;color:var(--text-dim);">
+            I respond to all enquiries within 48 hours.
+          </p>
+
+          <p id="form-status" style="
+            margin-top:0.75rem;
+            font-size:0.82rem;
+            color:var(--accent);
+            letter-spacing:0.05em;
+            min-height:1.4em;
+          " aria-live="polite"></p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════ -->
+  <footer>
+    <a href="#" class="footer__name">Pradeep Talekar</a>
+    <p class="footer__note">© 2026 &nbsp;·&nbsp; All rights reserved</p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════
+       JAVASCRIPT
+       ══════════════════════════════════════════════════════ -->
+  <script>
+    // ── Scroll reveal ──────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Nav scroll state ───────────────────────────────────────
+    const nav = document.getElementById('nav');
+    let rafId;
+
+    window.addEventListener('scroll', () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+      });
+    }, { passive: true });
+
+    // ── Mobile menu ────────────────────────────────────────────
+    const hamburger   = document.getElementById('hamburger');
+    const mobileNav   = document.getElementById('mobile-nav');
+    let menuOpen      = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      hamburger.setAttribute('aria-expanded', menuOpen);
+      mobileNav.style.display = menuOpen ? 'flex' : 'none';
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      const spans = hamburger.querySelectorAll('span');
+      if (menuOpen) {
+        spans[0].style.cssText = 'transform:translateY(6px) rotate(45deg)';
+        spans[1].style.opacity = '0';
+        spans[2].style.cssText = 'transform:translateY(-6px) rotate(-45deg)';
+      } else {
+        spans.forEach(s => s.style.cssText = '');
+      }
+    });
+
+    function closeMenu() {
+      menuOpen = false;
+      hamburger.setAttribute('aria-expanded', false);
+      mobileNav.style.display = 'none';
+      document.body.style.overflow = '';
+      hamburger.querySelectorAll('span').forEach(s => s.style.cssText = '');
+    }
+
+    // ── Contact form — Formspree submission ────────────────────
+    const form   = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name  = form.name.value.trim();
+      const email = form.email.value.trim();
+      const msg   = form.message.value.trim();
+
+      if (!name || !email || !msg) {
+        status.style.color = '#c0392b';
+        status.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.style.color = '#c0392b';
+        status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      const btn = form.querySelector('.form__submit');
+      btn.style.opacity = '0.5';
+      btn.style.pointerEvents = 'none';
+      status.style.color = 'var(--text-muted)';
+      status.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          status.style.color = 'var(--accent)';
+          status.textContent = 'Message received. I respond to all enquiries within 48 hours.';
+          form.reset();
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        status.style.color = '#c0392b';
+        status.textContent = 'Something went wrong. Please email directly at [pradeeptalekar@gmail.com].';
+      } finally {
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+      }
+    });
+  </script>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       CHAT WIDGET
+       ══════════════════════════════════════════════════════ -->
+
+  <!-- Panel (hidden by default) -->
+  <div id="chat-panel" class="hidden" role="dialog" aria-label="Chat with Pradeep's assistant" aria-modal="false">
+    <div id="chat-header">
+      <span id="chat-header-title">Pradeep's Assistant</span>
+      <button id="chat-close" aria-label="Close chat">✕</button>
+    </div>
+    <div id="chat-messages" aria-live="polite" aria-label="Conversation">
+      <!-- Welcome message injected by JS -->
+    </div>
+    <div id="chat-typing" class="hidden" aria-label="Assistant is typing">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+    <div id="chat-input-area">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Ask me anything…"
+        autocomplete="off"
+        aria-label="Your message"
+        maxlength="500"
+      >
+      <button id="chat-send" aria-label="Send message">→</button>
+    </div>
+  </div>
+
+  <!-- Toggle button -->
+  <button id="chat-toggle" aria-label="Open chat" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    Ask me anything
+  </button>
+
+  <script>
+    // ── Chat Widget ────────────────────────────────────────────────────────
+    (function () {
+      const panel      = document.getElementById('chat-panel');
+      const toggle     = document.getElementById('chat-toggle');
+      const closeBtn   = document.getElementById('chat-close');
+      const messages   = document.getElementById('chat-messages');
+      const typing     = document.getElementById('chat-typing');
+      const input      = document.getElementById('chat-input');
+      const sendBtn    = document.getElementById('chat-send');
+      const headerTitle = document.getElementById('chat-header-title');
+
+      let isOpen    = false;
+      let isWaiting = false;
+      let welcomed  = false;
+
+      // Full conversation history (role/content pairs)
+      let history = [];
+
+      // Intake state
+      // mode: 'qa' | 'intake'
+      let chatMode = 'qa';
+      // Separate history that begins when intake is triggered
+      let intakeHistory = [];
+
+      // Phrases that signal intent to engage → trigger intake mode
+      const INTAKE_TRIGGER = /\b(i need help|i need|can you help|i'm looking for|i am looking for|looking for|help me with|interested in working|want to engage|would like to work)\b/i;
+
+      // ── Open / close ─────────────────────────────────────────────────────
+      function openChat() {
+        isOpen = true;
+        panel.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        if (!welcomed) {
+          welcomed = true;
+          appendMessage('bot', 'Hello — I can answer questions about Pradeep\'s work, services, or approach. What would you like to know?');
+        }
+        setTimeout(() => input.focus(), 50);
+        scrollToBottom();
+      }
+
+      function closeChat() {
+        isOpen = false;
+        panel.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      toggle.addEventListener('click', () => isOpen ? closeChat() : openChat());
+      closeBtn.addEventListener('click', closeChat);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) closeChat();
+      });
+
+      // ── Append a message bubble ──────────────────────────────────────────
+      function appendMessage(role, text) {
+        const wrap   = document.createElement('div');
+        wrap.className = `chat-msg chat-msg--${role}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.textContent = text;
+
+        wrap.appendChild(bubble);
+        messages.appendChild(wrap);
+        scrollToBottom();
+        return wrap;
+      }
+
+      function scrollToBottom() {
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      // ── Transition to intake mode ────────────────────────────────────────
+      function enterIntakeMode() {
+        chatMode = 'intake';
+        intakeHistory = [];
+        headerTitle.textContent = 'Tell me about your situation';
+        input.placeholder = 'Your answer…';
+      }
+
+      // ── Submit completed intake to generate-proposal ─────────────────────
+      async function submitIntake() {
+        try {
+          await fetch('/api/generate-proposal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ conversation: intakeHistory })
+          });
+        } catch (err) {
+          console.error('generate-proposal error:', err);
+        }
+        // Disable input — conversation is complete
+        input.disabled = true;
+        sendBtn.disabled = true;
+        input.placeholder = 'Proposal on its way.';
+      }
+
+      // ── Send a message ───────────────────────────────────────────────────
+      async function sendMessage() {
+        if (isWaiting) return;
+
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendMessage('user', text);
+        input.value = '';
+
+        isWaiting = true;
+        input.disabled = true;
+        sendBtn.disabled = true;
+        typing.classList.remove('hidden');
+        scrollToBottom();
+
+        // Detect intake trigger while still in Q&A mode
+        if (chatMode === 'qa' && INTAKE_TRIGGER.test(text)) {
+          enterIntakeMode();
+        }
+
+        // Track history
+        history.push({ role: 'user', content: text });
+        if (chatMode === 'intake') {
+          intakeHistory.push({ role: 'user', content: text });
+        }
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: text,
+              history: history.slice(0, -1), // history before this message
+              mode: chatMode
+            })
+          });
+
+          const data = await res.json();
+          typing.classList.add('hidden');
+
+          if (!res.ok || data.error) {
+            appendMessage('bot', 'Something went wrong — please try again, or reach out directly via the contact form.');
+            history.pop();
+            if (chatMode === 'intake') intakeHistory.pop();
+          } else {
+            appendMessage('bot', data.reply);
+            history.push({ role: 'assistant', content: data.reply });
+            if (chatMode === 'intake') {
+              intakeHistory.push({ role: 'assistant', content: data.reply });
+            }
+
+            // If intake is complete, fire off the proposal request
+            if (data.intakeComplete) {
+              await submitIntake();
+              return; // input stays disabled — keep it that way
+            }
+          }
+
+        } catch (err) {
+          typing.classList.add('hidden');
+          appendMessage('bot', 'Connection error — please check your network and try again.');
+          history.pop();
+          if (chatMode === 'intake') intakeHistory.pop();
+        } finally {
+          isWaiting = false;
+          // Only re-enable if intake hasn't completed
+          if (!(input.placeholder === 'Proposal on its way.')) {
+            input.disabled = false;
+            sendBtn.disabled = false;
+            input.focus();
+          }
+        }
+      }
+
+      // ── Event listeners ──────────────────────────────────────────────────
+      sendBtn.addEventListener('click', sendMessage);
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

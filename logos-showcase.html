@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Showcase — Pradeep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0D0C0A;
+      --bg-2:     #161411;
+      --text:     #F2EDE1;
+      --muted:    #6B6460;
+      --accent:   #B8893A;
+      --border:   #222019;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── Header ───────────────────────────────────────── */
+    .page-header {
+      padding: 3.5rem 4rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Logo grid ────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── Section headings ────────────────────────────── */
+    .section-title {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    /* ── Single logo panel ───────────────────────────── */
+    .panel {
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel--dark {
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+    }
+
+    .panel--light {
+      background: #F5F0E6;
+    }
+
+    .panel--dark .section-title  { color: var(--muted); }
+    .panel--light .section-title { color: #8A8178; }
+
+    /* Logo containers — control currentColor via color prop */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Dark background → cream text */
+    .logo-wrap--on-dark  { color: #F2EDE1; }
+    /* Light background → near-black text */
+    .logo-wrap--on-light { color: #1A1816; }
+
+    /* Logo sizing variants */
+    .logo-wrap--lg  svg { width: 260px; }
+    .logo-wrap--md  svg { width: 180px; }
+    .logo-wrap--sm  svg { width: 120px; }
+
+    /* ── Size row ──────────────────────────────────────── */
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid;
+    }
+
+    .panel--dark  .size-row { border-top-color: var(--border); }
+    .panel--light .size-row { border-top-color: rgba(0,0,0,0.08); }
+
+    .size-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .panel--dark  .size-label { color: var(--muted); }
+    .panel--light .size-label { color: #9A9188; }
+
+    .size-group { display: flex; flex-direction: column; }
+
+    /* ── Logo label badge ──────────────────────────────── */
+    .logo-badge {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .panel--dark  .logo-badge { color: var(--accent); border-color: rgba(184,137,58,0.3); }
+    .panel--light .logo-badge { color: #9A6E28; border-color: rgba(184,137,58,0.3); }
+
+    /* ── Divider between logo 1 and logo 2 blocks ──────── */
+    .section-divider {
+      grid-column: 1 / -1;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Context note ──────────────────────────────────── */
+    .notes {
+      grid-column: 1 / -1;
+      padding: 3.5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .note h3 {
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .note p {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .note code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(184,137,58,0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .panel { padding: 3.5rem 2rem; }
+      .panel--dark { border-right: none; border-bottom: 1px solid var(--border); }
+      .notes { grid-template-columns: 1fr; padding: 2.5rem 2rem; }
+      .page-header { padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Logo Showcase</h1>
+    <p>Two options · Dark and light backgrounds · Three sizes each</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- ══════════════════════════════════════════════
+         LOGO V1 — MARK + WORDMARK
+         ══════════════════════════════════════════════ -->
+
+    <!-- V1 on dark -->
+    <div class="panel panel--dark">
+      <span class="section-title">Dark background</span>
+      <div class="logo-badge">Option 1 — Mark + Wordmark</div>
+
+      <!-- Full size -->
+      <div class="logo-wrap logo-wrap--on-dark logo-wrap--lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-label="Neetika logo">
+          <g transform="translate(0, 9)" fill="#B8893A">
+            <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+            <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+            <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+          </g>
+          <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+          <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.45"/>
+          <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.8">TRANSFORMATION EXECUTION</text>
+        </svg>
+      </div>
+
+      <!-- Size variants -->
+      <div class="size-row">
+        <div class="size-group">
+          <span class="size-label">Medium</span>
+          <div class="logo-wrap logo-wrap--on-dark logo-wrap--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-hidden="true">
+              <g transform="translate(0, 9)" fill="#B8893A">
+                <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+                <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+                <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+              </g>
+              <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+              <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.45"/>
+              <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.8">TRANSFORMATION EXECUTION</text>
+            </svg>
+          </div>
+        </div>
+        <div class="size-group">
+          <span class="size-label">Small</span>
+          <div class="logo-wrap logo-wrap--on-dark logo-wrap--sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-hidden="true">
+              <g transform="translate(0, 9)" fill="#B8893A">
+                <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+                <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+                <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+              </g>
+              <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+              <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.45"/>
+              <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.8">TRANSFORMATION EXECUTION</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V1 on light -->
+    <div class="panel panel--light">
+      <span class="section-title">Light background</span>
+      <div class="logo-badge">Option 1 — Mark + Wordmark</div>
+
+      <div class="logo-wrap logo-wrap--on-light logo-wrap--lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-label="Neetika logo">
+          <g transform="translate(0, 9)" fill="#B8893A">
+            <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+            <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+            <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+          </g>
+          <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+          <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.5"/>
+          <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.85">TRANSFORMATION EXECUTION</text>
+        </svg>
+      </div>
+
+      <div class="size-row">
+        <div class="size-group">
+          <span class="size-label">Medium</span>
+          <div class="logo-wrap logo-wrap--on-light logo-wrap--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-hidden="true">
+              <g transform="translate(0, 9)" fill="#B8893A">
+                <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+                <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+                <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+              </g>
+              <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+              <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.5"/>
+              <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.85">TRANSFORMATION EXECUTION</text>
+            </svg>
+          </div>
+        </div>
+        <div class="size-group">
+          <span class="size-label">Small</span>
+          <div class="logo-wrap logo-wrap--on-light logo-wrap--sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 58" fill="currentColor" aria-hidden="true">
+              <g transform="translate(0, 9)" fill="#B8893A">
+                <rect x="0" y="0" width="4.5" height="40" rx="0.5"/>
+                <polygon points="4.5,0 9,0 29.5,40 25,40"/>
+                <rect x="25" y="0" width="4.5" height="40" rx="0.5"/>
+              </g>
+              <text x="46" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" letter-spacing="4" fill="currentColor">NEETIKA</text>
+              <line x1="46" y1="40.5" x2="248" y2="40.5" stroke="#B8893A" stroke-width="0.6" opacity="0.5"/>
+              <text x="46" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="2.8" fill="#B8893A" opacity="0.85">TRANSFORMATION EXECUTION</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         LOGO V2 — TYPOGRAPHIC
+         ══════════════════════════════════════════════ -->
+
+    <!-- V2 on dark -->
+    <div class="panel panel--dark">
+      <span class="section-title">Dark background</span>
+      <div class="logo-badge">Option 2 — Typographic</div>
+
+      <div class="logo-wrap logo-wrap--on-dark logo-wrap--lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-label="Neetika logo">
+          <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+          <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+          <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+          <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.75">INDEPENDENT ADVISOR</text>
+        </svg>
+      </div>
+
+      <div class="size-row">
+        <div class="size-group">
+          <span class="size-label">Medium</span>
+          <div class="logo-wrap logo-wrap--on-dark logo-wrap--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-hidden="true">
+              <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+              <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+              <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+              <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.75">INDEPENDENT ADVISOR</text>
+            </svg>
+          </div>
+        </div>
+        <div class="size-group">
+          <span class="size-label">Small</span>
+          <div class="logo-wrap logo-wrap--on-dark logo-wrap--sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-hidden="true">
+              <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+              <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+              <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+              <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.75">INDEPENDENT ADVISOR</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V2 on light -->
+    <div class="panel panel--light">
+      <span class="section-title">Light background</span>
+      <div class="logo-badge">Option 2 — Typographic</div>
+
+      <div class="logo-wrap logo-wrap--on-light logo-wrap--lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-label="Neetika logo">
+          <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+          <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+          <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+          <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.85">INDEPENDENT ADVISOR</text>
+        </svg>
+      </div>
+
+      <div class="size-row">
+        <div class="size-group">
+          <span class="size-label">Medium</span>
+          <div class="logo-wrap logo-wrap--on-light logo-wrap--md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-hidden="true">
+              <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+              <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+              <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+              <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.85">INDEPENDENT ADVISOR</text>
+            </svg>
+          </div>
+        </div>
+        <div class="size-group">
+          <span class="size-label">Small</span>
+          <div class="logo-wrap logo-wrap--on-light logo-wrap--sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66" fill="currentColor" aria-hidden="true">
+              <text x="0" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" fill="#B8893A">N</text>
+              <text x="52" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="400" letter-spacing="4.5" fill="currentColor">EETIKA</text>
+              <line x1="52" y1="38.5" x2="238" y2="38.5" stroke="#B8893A" stroke-width="0.7"/>
+              <text x="52" y="52" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="6.5" font-weight="400" letter-spacing="3" fill="#B8893A" opacity="0.85">INDEPENDENT ADVISOR</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         NOTES
+         ══════════════════════════════════════════════ -->
+    <div class="notes">
+      <div class="note">
+        <h3>Option 1 — When to use</h3>
+        <p>The mark + wordmark works best as the primary website logo, in email signatures, and in presentation headers. The geometric N mark can also be used standalone as a favicon or profile image.</p>
+      </div>
+      <div class="note">
+        <h3>Option 2 — When to use</h3>
+        <p>The typographic logo works well where the brand needs to feel more editorial — LinkedIn banners, article headers, speaking engagement materials. The large N creates strong visual recall at medium sizes.</p>
+      </div>
+      <div class="note">
+        <h3>Using the SVG files</h3>
+        <p>Both logos use <code>currentColor</code> for neutral text. Set the parent element's CSS <code>color</code> to <code>#F2EDE1</code> on dark backgrounds, or <code>#1A1816</code> on light. The amber accent is hardcoded and works on both.</p>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+</body>
+</html>

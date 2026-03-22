@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 66"
+  role="img" aria-label="Neetika — Independent Advisor"
+  fill="currentColor">
+
+  <!--
+    LOGO V2 — TYPOGRAPHIC MARK
+    Large display N (amber) anchors the mark.
+    EETIKA + rule + descriptor stacked to the right.
+    Usage:
+      Dark bg  → set parent color: #F2EDE1
+      Light bg → set parent color: #1A1816
+  -->
+
+  <!-- ── Large display N (amber) ─────────────────────────── -->
+  <text
+    x="0" y="56"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="60" font-weight="400"
+    fill="#B8893A">N</text>
+
+  <!-- ── EETIKA (continues the name) ─────────────────────── -->
+  <text
+    x="52" y="30"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="16.5" font-weight="400"
+    letter-spacing="4.5"
+    fill="currentColor">EETIKA</text>
+
+  <!-- ── Amber rule ───────────────────────────────────────── -->
+  <line x1="52" y1="38.5" x2="238" y2="38.5"
+    stroke="#B8893A" stroke-width="0.7"/>
+
+  <!-- ── Descriptor ───────────────────────────────────────── -->
+  <text
+    x="52" y="52"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="6.5" font-weight="400"
+    letter-spacing="3"
+    fill="#B8893A" opacity="0.75">INDEPENDENT ADVISOR</text>
+
+</svg>
